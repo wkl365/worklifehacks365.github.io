@@ -2,7 +2,7 @@ const SITE = {
   naam: "Jouw Naam over Microsoft 365",
   auteur: "Jouw Naam",
   over: `
-Ik ben Microsoft MVP en schrijf korte blogs over slimmer werken met Microsoft 365.
+Ik ben Microsoft 365 Consultant en schrijf korte blogs over slimmer werken met Microsoft 365.
 
 Vul hier je eigen verhaal aan, bijvoorbeeld met je expertise en een link naar [LinkedIn](https://www.linkedin.com).
 `
