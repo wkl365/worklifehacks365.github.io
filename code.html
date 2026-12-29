@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korte tips voor Microsoft 365</title>
+<meta name="description" content="Korte blogs met tips, tricks en lifehacks voor Microsoft 365, voor kantoor en onderwijs.">
+<style>
+:root{
+  --bg:#f5f7f8; --vlak:#fff; --inkt:#14252e; --zacht:#536570; --lijn:#d3dce0;
+  --office:#0b5cad; --education:#a8480b; --accent:#0b5cad; --kbd:#e8eef1;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101a20; --vlak:#18262e; --inkt:#e9f0f3; --zacht:#a5b6bf; --lijn:#31444e;
+  --office:#7db9f5; --education:#f5a56c; --accent:#7db9f5; --kbd:#273944;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--inkt);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+body[data-sectie=education]{--accent:var(--education)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:10px;top:10px;background:var(--vlak);padding:8px;z-index:2}
+header{background:var(--vlak);border-bottom:1px solid var(--lijn)}
+header .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.merk{font-weight:700;font-size:1.15rem;color:var(--inkt);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{color:var(--inkt);text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--accent);font-weight:600}
+main{min-height:70vh;padding-top:44px;padding-bottom:64px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px;max-width:20ch;text-wrap:balance}
+h2{line-height:1.25}
+.intro{color:var(--zacht);max-width:60ch;margin:0 0 28px}
+label,legend{font-size:.88rem;font-weight:600}
+input,select,textarea,button{font:inherit;color:inherit}
+input:not([type=checkbox]),select,textarea{width:100%;background:var(--vlak);border:1px solid var(--zacht);border-radius:6px;padding:9px 11px}
+#q{font-size:1.1rem;padding:13px 15px}
+fieldset{border:0;padding:0;margin:18px 0;min-width:0}
+.keuzes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.keuze{background:var(--vlak);border:1px solid var(--lijn);border-radius:6px;padding:6px 12px;cursor:pointer}
+.keuze[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--vlak)}
+.datums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;align-items:end}
+.knop{background:var(--accent);color:var(--vlak);border:0;border-radius:6px;padding:10px 16px;font-weight:600;cursor:pointer}
+.stil{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:10px 0;text-align:left}
+.aantal{margin:30px 0 0;padding-bottom:10px;border-bottom:2px solid var(--inkt);font-weight:600}
+.item{display:grid;grid-template-columns:150px 1fr;gap:4px 28px;padding:24px 0;border-bottom:1px solid var(--lijn)}
+.item h2{margin:0 0 4px;font-size:1.35rem}
+.item h2 a{color:var(--inkt);text-decoration:none}
+.item h2 a:hover{text-decoration:underline;color:var(--accent)}
+.item p{margin:0 0 8px;max-width:65ch}
+.meta{color:var(--zacht);font-size:.9rem}
+.office{color:var(--office);font-weight:600}
+.education{color:var(--education);font-weight:600}
+.leeg{padding:36px 0}
+article{max-width:700px}
+.tekst{margin-top:28px;overflow-wrap:anywhere}
+kbd{background:var(--kbd);border:1px solid var(--lijn);border-radius:4px;padding:1px 6px;font:.88em Consolas,monospace;white-space:nowrap}
+.editor{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.editor>*{min-width:0}
+.veld{margin-bottom:16px}
+.vink{font-weight:400;display:inline-flex;gap:6px;align-items:center}
+textarea{min-height:240px;resize:vertical}
+#uitvoer{font:14px/1.5 Consolas,monospace}
+footer{border-top:1px solid var(--lijn);padding:22px 0;color:var(--zacht);font-size:.9rem}
+@media(max-width:720px){.item,.editor{grid-template-columns:1fr}main{padding-top:28px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud" id="skip">Naar de inhoud</a>
+<header><div class="wrap">
+  <a class="merk" href="#/" id="merk"></a>
+  <nav aria-label="Hoofdmenu">
+    <a href="#/">Alle tips</a><a href="#/office">Office</a><a href="#/education">Education</a><a href="#/over">Over mij</a>
+  </nav>
+</div></header>
+<main class="wrap" id="inhoud" tabindex="-1"></main>
+<footer><div class="wrap" id="voet"></div></footer>
+
+<script src="posts.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const SECTIES = {office:'Office', education:'Education'};
+const KOPPEN = {
+  '': ['Korte tips voor Microsoft 365', 'Tips, tricks en lifehacks die je direct kunt toepassen, op kantoor of in de klas.'],
+  office: ['Slimmer werken op kantoor', 'Voor kenniswerkers en kantoormedewerkers die Microsoft 365 dagelijks gebruiken.'],
+  education: ['Meer tijd voor je onderwijs', 'Voor docenten, ondersteuners en andere onderwijsmedewerkers.']
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const datumNL = d => { const [j,m,g] = d.split('-'); return `${+g} ${MAANDEN[m-1]} ${j}`; };
+const maakSlug = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const nu = new Date();
+const vandaag = [nu.getFullYear(), String(nu.getMonth()+1).padStart(2,'0'), String(nu.getDate()).padStart(2,'0')].join('-');
+
+// Blogs met een datum in de toekomst blijven verborgen tot die dag.
+const posts = POSTS.filter(p => p.datum <= vandaag).sort((a,b) => b.datum.localeCompare(a.datum));
+
+function opmaak(tekst){
+  const inline = s => esc(s)
+    .replace(/\[\[(.+?)\]\]/g,'<kbd>$1</kbd>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2">$1</a>');
+  let html = '', lijst = '', alinea = [];
+  const sluitAlinea = () => { if(alinea.length) html += `<p>${inline(alinea.join(' '))}</p>`; alinea = []; };
+  const sluitLijst = () => { if(lijst) html += `</${lijst}>`; lijst = ''; };
+  for(const ruw of tekst.trim().split('\n')){
+    const r = ruw.trim(), li = r.match(/^(-|\d+\.)\s+(.*)/);
+    if(li){
+      sluitAlinea();
+      const soort = li[1] === '-' ? 'ul' : 'ol';
+      if(lijst !== soort){ sluitLijst(); html += `<${soort}>`; lijst = soort; }
+      html += `<li>${inline(li[2])}</li>`;
+    } else if(r.startsWith('## ')){ sluitAlinea(); sluitLijst(); html += `<h2>${inline(r.slice(3))}</h2>`; }
+    else if(!r){ sluitAlinea(); sluitLijst(); }
+    else { sluitLijst(); alinea.push(r); }
+  }
+  sluitAlinea(); sluitLijst();
+  return html;
+}
+const sectieLabels = p => p.secties.map(s => `<span class="${s}">${SECTIES[s]}</span>`).join(' en ');
+
+function zoek(sectie, f){
+  const woorden = norm(f.get('q') || '').split(/\s+/).filter(Boolean);
+  return posts.filter(p => {
+    const alles = norm([p.titel,p.samenvatting,p.tekst,...p.producten,...p.trefwoorden,...p.secties,datumNL(p.datum)].join(' '));
+    return (!sectie || p.secties.includes(sectie))
+      && (!f.get('product') || p.producten.includes(f.get('product')))
+      && (!f.get('jaar') || p.datum.slice(0,4) === f.get('jaar'))
+      && (!f.get('maand') || p.datum.slice(5,7) === f.get('maand'))
+      && (!f.get('datum') || p.datum === f.get('datum'))
+      && woorden.every(w => alles.includes(w));
+  });
+}
+
+function toonLijst(sectie, f){
+  const [kop, intro] = KOPPEN[sectie];
+  const basis = posts.filter(p => !sectie || p.secties.includes(sectie));
+  const producten = [...new Set(basis.flatMap(p => p.producten))].sort();
+  const jaren = [...new Set(basis.map(p => p.datum.slice(0,4)))];
+  $('#inhoud').innerHTML = `
+    <h1>${kop}</h1><p class="intro">${intro}</p>
+    <form role="search" id="filters">
+      <label for="q">Zoek op trefwoord</label>
+      <input id="q" type="search" placeholder="Bijvoorbeeld: vergadering of sneltoets">
+      <fieldset><legend>Product</legend><div class="keuzes">
+        ${producten.map(p => `<button type="button" class="keuze" data-product="${esc(p)}">${esc(p)}</button>`).join('')}
+      </div></fieldset>
+      <div class="datums">
+        <div><label for="jaar">Jaar</label><select id="jaar"><option value="">Alle jaren</option>${jaren.map(j => `<option>${j}</option>`).join('')}</select></div>
+        <div><label for="maand">Maand</label><select id="maand"><option value="">Alle maanden</option>${MAANDEN.map((m,i) => `<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join('')}</select></div>
+        <div><label for="datum">Exacte datum</label><input type="date" id="datum"></div>
+        <button type="button" class="stil" id="wis">Wis alle filters</button>
+      </div>
+    </form>
+    <p class="aantal" role="status" id="aantal"></p><div id="resultaten"></div>`;
+  const velden = ['q','jaar','maand','datum'];
+
+  function ververs(){
+    velden.forEach(v => { if($('#'+v).value !== (f.get(v)||'')) $('#'+v).value = f.get(v)||''; });
+    document.querySelectorAll('[data-product]').forEach(b => b.setAttribute('aria-pressed', b.dataset.product === f.get('product')));
+    const r = zoek(sectie, f);
+    $('#aantal').textContent = r.length === 1 ? '1 tip' : `${r.length} tips`;
+    $('#resultaten').innerHTML = r.map(p => `<div class="item">
+      <time class="meta" datetime="${p.datum}">${datumNL(p.datum)}</time>
+      <div><h2><a href="#/blog/${maakSlug(p.titel)}">${esc(p.titel)}</a></h2><p>${esc(p.samenvatting)}</p>
+      <div class="meta">${sectieLabels(p)}, ${p.producten.map(esc).join(', ')}</div></div></div>`).join('')
+      || '<p class="leeg">Geen tips gevonden. Probeer een ander trefwoord of wis de filters.</p>';
+  }
+  function zet(naam, waarde){
+    waarde ? f.set(naam, waarde) : f.delete(naam);
+    bewaar();
+  }
+  function bewaar(){
+    const qs = f.toString();
+    history.replaceState(null, '', '#/' + sectie + (qs ? '?' + qs : ''));
+    ververs();
+  }
+  velden.forEach(v => $('#'+v).addEventListener('input', e => zet(v, e.target.value)));
+  document.querySelectorAll('[data-product]').forEach(b => b.onclick = () => zet('product', f.get('product') === b.dataset.product ? '' : b.dataset.product));
+  $('#wis').onclick = () => { f = new URLSearchParams(); bewaar(); };
+  $('#filters').onsubmit = e => e.preventDefault();
+  ververs();
+}
+
+function toonBlog(slug){
+  const p = posts.find(x => maakSlug(x.titel) === slug);
+  if(!p) return nietGevonden();
+  document.title = `${p.titel} | ${SITE.naam}`;
+  $('#inhoud').innerHTML = `<article><h1>${esc(p.titel)}</h1>
+    <div class="meta"><time datetime="${p.datum}">${datumNL(p.datum)}</time>, voor ${sectieLabels(p)}</div>
+    <div class="tekst">${opmaak(p.tekst)}</div>
+    <p class="meta">Producten: ${p.producten.map(x => `<a href="#/?product=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}<br>
+    Trefwoorden: ${p.trefwoorden.map(x => `<a href="#/?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}</p>
+    <p><a href="#/${p.secties[0]}">Meer tips voor ${SECTIES[p.secties[0]]}</a></p></article>`;
+}
+function nietGevonden(){
+  $('#inhoud').innerHTML = '<h1>Pagina niet gevonden</h1><p><a href="#/">Bekijk alle tips</a></p>';
+}
+
+function toonEditor(){
+  $('#inhoud').innerHTML = `<h1>Nieuwe blog</h1>
+    <p class="intro">Vul de velden in, kopieer het blok en plak het in posts.js, direct onder "const POSTS = [".</p>
+    <div class="editor"><form id="ed">
+      <div class="veld"><label for="e-titel">Titel</label><input id="e-titel" name="titel"></div>
+      <div class="veld"><label for="e-datum">Publicatiedatum</label><input id="e-datum" type="date" name="datum" value="${vandaag}"></div>
+      <fieldset><legend>Sectie</legend><div class="keuzes">${Object.entries(SECTIES).map(([k,v]) => `<label class="vink"><input type="checkbox" name="secties" value="${k}">${v}</label>`).join('')}</div></fieldset>
+      <fieldset><legend>Producten</legend><div class="keuzes">${PRODUCTEN.map(p => `<label class="vink"><input type="checkbox" name="producten" value="${esc(p)}">${esc(p)}</label>`).join('')}</div></fieldset>
+      <div class="veld"><label for="e-tref">Trefwoorden, gescheiden door komma's</label><input id="e-tref" name="trefwoorden"></div>
+      <div class="veld"><label for="e-sam">Samenvatting</label><input id="e-sam" name="samenvatting"></div>
+      <div class="veld"><label for="e-tekst">Tekst</label><textarea id="e-tekst" name="tekst"></textarea>
+      <div class="meta">## tussenkop, **vet**, - lijst, 1. stappen, [[Ctrl+C]] voor toetsen, [tekst](https://adres) voor links</div></div>
+    </form><div>
+      <h2>Voorbeeld</h2><div id="voorbeeld"></div>
+      <label for="uitvoer">Blok voor posts.js</label><textarea id="uitvoer" readonly></textarea>
+      <p><button class="knop" type="button" id="kopieer">Kopieer blok</button></p><p role="status" id="melding"></p>
+    </div></div>`;
+  const form = $('#ed');
+  try {
+    for(const [k,v] of JSON.parse(localStorage.getItem('concept') || '[]')){
+      const vink = form.querySelector(`[type=checkbox][name="${k}"][value="${v}"]`);
+      if(vink) vink.checked = true; else if(k !== 'secties' && k !== 'producten') form.elements[k].value = v;
+    }
+  } catch {}
+  function bij(){
+    const d = new FormData(form), g = k => d.get(k).trim();
+    try { localStorage.setItem('concept', JSON.stringify([...d])); } catch {}
+    const tref = g('trefwoorden').split(',').map(x => x.trim()).filter(Boolean);
+    const veilig = g('tekst').replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${');
+    $('#voorbeeld').innerHTML = `<h3>${esc(g('titel') || 'Titel van je blog')}</h3>${opmaak(g('tekst'))}`;
+    $('#uitvoer').value = `{
+  titel: ${JSON.stringify(g('titel'))},
+  datum: ${JSON.stringify(g('datum'))},
+  secties: ${JSON.stringify(d.getAll('secties'))},
+  producten: ${JSON.stringify(d.getAll('producten'))},
+  trefwoorden: ${JSON.stringify(tref)},
+  samenvatting: ${JSON.stringify(g('samenvatting'))},
+  tekst: \`
+${veilig}
+\`
+},`;
+  }
+  form.oninput = bij; form.onsubmit = e => e.preventDefault();
+  $('#kopieer').onclick = async () => {
+    const d = new FormData(form);
+    if(!d.get('titel').trim() || !d.get('datum') || !d.getAll('secties').length || !d.getAll('producten').length){
+      $('#melding').textContent = 'Vul eerst een titel en datum in en kies minstens één sectie en één product.'; return;
+    }
+    try { await navigator.clipboard.writeText($('#uitvoer').value); $('#melding').textContent = 'Blok gekopieerd.'; }
+    catch { $('#uitvoer').select(); $('#melding').textContent = 'Het blok is geselecteerd. Kopieer het met Ctrl+C.'; }
+  };
+  bij();
+}
+
+function route(){
+  const [pad, qs] = location.hash.replace(/^#\/?/,'').split('?');
+  document.title = SITE.naam;
+  document.body.dataset.sectie = pad;
+  document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#/' + pad ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if(pad in KOPPEN) toonLijst(pad, new URLSearchParams(qs));
+  else if(pad.startsWith('blog/')) toonBlog(pad.slice(5));
+  else if(pad === 'over') $('#inhoud').innerHTML = `<article><h1>Over ${esc(SITE.auteur)}</h1><div class="tekst">${opmaak(SITE.over)}</div></article>`;
+  else if(pad === 'schrijven') toonEditor();
+  else nietGevonden();
+  scrollTo(0,0);
+}
+$('#merk').textContent = SITE.naam;
+$('#voet').textContent = `© ${nu.getFullYear()} ${SITE.auteur}. Persoonlijke blog, geen officiële website van Microsoft.`;
+$('#skip').onclick = e => { e.preventDefault(); $('#inhoud').focus(); };
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
