@@ -7,63 +7,102 @@
 <meta name="description" content="Korte blogs met tips, tricks en lifehacks voor Microsoft 365, voor kantoor en onderwijs.">
 <style>
 :root{
-  --bg:#f5f7f8; --vlak:#fff; --inkt:#14252e; --zacht:#536570; --lijn:#d3dce0;
-  --office:#0b5cad; --education:#a8480b; --accent:#0b5cad; --kbd:#e8eef1;
+  --bg:#eef3f6; --vlak:#fff; --inkt:#14252e; --zacht:#4d606b; --lijn:#cfdae0;
+  --office:#0b5cad; --education:#a8480b; --accent:#0b5cad; --kbd:#e4ecf0; --hero:#123f54;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#101a20; --vlak:#18262e; --inkt:#e9f0f3; --zacht:#a5b6bf; --lijn:#31444e;
-  --office:#7db9f5; --education:#f5a56c; --accent:#7db9f5; --kbd:#273944;
+  --bg:#0f191f; --vlak:#1a2932; --inkt:#e9f0f3; --zacht:#a9bac3; --lijn:#344954;
+  --office:#7db9f5; --education:#f5a56c; --accent:#7db9f5; --kbd:#2a3e49;
 }}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--inkt);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
-body[data-sectie=education]{--accent:var(--education)}
+body[data-sectie=office]{--hero:#0b4a8f}
+body[data-sectie=education]{--accent:var(--education);--hero:#8f3a07}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1080px;margin:auto;padding:0 20px}
+main:focus{outline:0}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:10px;top:10px;background:var(--vlak);padding:8px;z-index:2}
-header{background:var(--vlak);border-bottom:1px solid var(--lijn)}
-header .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
-.merk{font-weight:700;font-size:1.15rem;color:var(--inkt);text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-nav a{color:var(--inkt);text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
-nav a[aria-current]{border-color:var(--accent);font-weight:600}
-main{min-height:70vh;padding-top:44px;padding-bottom:64px}
-h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px;max-width:20ch;text-wrap:balance}
+
+header{background:var(--vlak)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.merk{font-weight:700;font-size:1.2rem;color:var(--inkt);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--inkt);text-decoration:none;padding:7px 13px;border-radius:8px}
+nav a:hover{background:var(--kbd)}
+nav a[aria-current]{background:var(--accent);color:var(--vlak);font-weight:600}
+
+main{min-height:70vh;padding-bottom:72px}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;letter-spacing:-.03em;margin:0;text-wrap:balance}
 h2{line-height:1.25}
-.intro{color:var(--zacht);max-width:60ch;margin:0 0 28px}
+#inhoud>h1,#inhoud>.intro{background:var(--hero);color:#fff;box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(0 -100vmax)}
+#inhoud>h1{padding:60px 0 16px}
+.intro{margin:-1px 0 0;padding-bottom:92px;font-size:1.2rem}
+
 label,legend{font-size:.88rem;font-weight:600}
 input,select,textarea,button{font:inherit;color:inherit}
-input:not([type=checkbox]),select,textarea{width:100%;background:var(--vlak);border:1px solid var(--zacht);border-radius:6px;padding:9px 11px}
-#q{font-size:1.1rem;padding:13px 15px}
-fieldset{border:0;padding:0;margin:18px 0;min-width:0}
+input:not([type=checkbox]),select,textarea{width:100%;background:var(--vlak);border:1px solid var(--zacht);border-radius:8px;padding:10px 12px}
+#filters{position:relative;margin-top:-52px;background:var(--vlak);border-radius:14px;padding:24px;box-shadow:0 10px 30px rgb(10 35 50 / .16)}
+#q{font-size:1.15rem;padding:14px 16px;margin-top:4px}
+fieldset{border:0;padding:0;margin:20px 0;min-width:0}
 .keuzes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.keuze{background:var(--vlak);border:1px solid var(--lijn);border-radius:6px;padding:6px 12px;cursor:pointer}
-.keuze[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--vlak)}
+.keuze{background:var(--kbd);border:1px solid transparent;border-radius:8px;padding:6px 13px;cursor:pointer}
+.keuze:hover{border-color:var(--accent)}
+.keuze[aria-pressed=true]{background:var(--accent);color:var(--vlak);font-weight:600}
 .datums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;align-items:end}
-.knop{background:var(--accent);color:var(--vlak);border:0;border-radius:6px;padding:10px 16px;font-weight:600;cursor:pointer}
+.knop{background:var(--accent);color:var(--vlak);border:0;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer}
 .stil{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:10px 0;text-align:left}
-.aantal{margin:30px 0 0;padding-bottom:10px;border-bottom:2px solid var(--inkt);font-weight:600}
-.item{display:grid;grid-template-columns:150px 1fr;gap:4px 28px;padding:24px 0;border-bottom:1px solid var(--lijn)}
-.item h2{margin:0 0 4px;font-size:1.35rem}
+
+.aantal{margin:36px 0 14px;font-weight:600;font-size:1.1rem}
+#resultaten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px}
+.item{--p:#34505f;position:relative;display:flex;flex-direction:column;background:var(--vlak);border:1px solid var(--lijn);border-radius:14px;overflow:hidden}
+.item::before{content:attr(data-p);background:var(--p);color:#fff;font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;padding:42px 20px 14px}
+.item:hover{border-color:var(--accent);box-shadow:0 8px 24px rgb(10 35 50 / .16)}
+.item>time{padding:16px 20px 0}
+.item>div{padding:4px 20px 20px;display:flex;flex-direction:column;flex:1}
+.item h2{margin:0 0 8px;font-size:1.25rem}
 .item h2 a{color:var(--inkt);text-decoration:none}
-.item h2 a:hover{text-decoration:underline;color:var(--accent)}
-.item p{margin:0 0 8px;max-width:65ch}
+.item h2 a::after{content:"";position:absolute;inset:0}
+.item:hover h2 a{color:var(--accent)}
+.item p{margin:0 0 16px}
+.item div .meta{margin-top:auto}
+.item[data-p=Copilot]{--p:#7a3fb0}
+.item[data-p=Teams]{--p:#5059c9}
+.item[data-p=SharePoint]{--p:#036c70}
+.item[data-p=OneDrive]{--p:#0a62b5}
+.item[data-p=Outlook]{--p:#0f6cbd}
+.item[data-p=Word]{--p:#185abd}
+.item[data-p=Excel]{--p:#0f743d}
+.item[data-p=PowerPoint]{--p:#b0432a}
+.item[data-p=OneNote]{--p:#7719aa}
+.item[data-p=Forms]{--p:#037074}
+.item[data-p=Planner]{--p:#31752f}
+.item[data-p=Loop]{--p:#6b4fc4}
+.item[data-p="Power Automate"]{--p:#0059c2}
+
 .meta{color:var(--zacht);font-size:.9rem}
 .office{color:var(--office);font-weight:600}
 .education{color:var(--education);font-weight:600}
-.leeg{padding:36px 0}
-article{max-width:700px}
-.tekst{margin-top:28px;overflow-wrap:anywhere}
-kbd{background:var(--kbd);border:1px solid var(--lijn);border-radius:4px;padding:1px 6px;font:.88em Consolas,monospace;white-space:nowrap}
-.editor{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.leeg{grid-column:1/-1;padding:24px 0}
+article{max-width:800px;margin:44px auto 0;background:var(--vlak);border:1px solid var(--lijn);border-radius:14px;padding:clamp(22px,5vw,56px)}
+article h1{font-size:clamp(1.8rem,4.5vw,2.7rem);margin-bottom:14px}
+.tekst{margin:28px 0;font-size:1.08rem;line-height:1.7;overflow-wrap:anywhere}
+.tekst li{margin-bottom:8px}
+kbd{background:var(--kbd);border:1px solid var(--lijn);border-bottom-width:3px;border-radius:5px;padding:1px 7px;font:.88em Consolas,monospace;white-space:nowrap}
+
+.editor{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px}
 .editor>*{min-width:0}
 .veld{margin-bottom:16px}
 .vink{font-weight:400;display:inline-flex;gap:6px;align-items:center}
 textarea{min-height:240px;resize:vertical}
 #uitvoer{font:14px/1.5 Consolas,monospace}
-footer{border-top:1px solid var(--lijn);padding:22px 0;color:var(--zacht);font-size:.9rem}
-@media(max-width:720px){.item,.editor{grid-template-columns:1fr}main{padding-top:28px}}
+footer{background:var(--vlak);border-top:1px solid var(--lijn);padding:26px 0;color:var(--zacht);font-size:.9rem}
+@media(max-width:720px){
+  .editor{grid-template-columns:1fr}
+  #inhoud>h1{padding-top:36px}
+  #filters{padding:18px}
+}
 </style>
 </head>
 <body>
