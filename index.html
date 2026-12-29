@@ -201,7 +201,7 @@ function toonLijst(sectie, f){
     document.querySelectorAll('[data-product]').forEach(b => b.setAttribute('aria-pressed', b.dataset.product === f.get('product')));
     const r = zoek(sectie, f);
     $('#aantal').textContent = r.length === 1 ? '1 tip' : `${r.length} tips`;
-    $('#resultaten').innerHTML = r.map(p => `<div class="item">
+    $('#resultaten').innerHTML = r.map(p => `<div class="item" data-p="${esc(p.producten[0])}">
       <time class="meta" datetime="${p.datum}">${datumNL(p.datum)}</time>
       <div><h2><a href="#/blog/${maakSlug(p.titel)}">${esc(p.titel)}</a></h2><p>${esc(p.samenvatting)}</p>
       <div class="meta">${sectieLabels(p)}, ${p.producten.map(esc).join(', ')}</div></div></div>`).join('')
